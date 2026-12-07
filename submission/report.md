@@ -1,12 +1,12 @@
 # Báo cáo Day21 — 3Kings / g01
 
-**Bản nháp ngày 07/12/2026: có before c3 và đủ before/after c1 của Vũ. Chưa chốt QC nhóm và chưa sẵn sàng nộp.**
+**Bản nháp ngày 07/12/2026: đủ before nhóm, after c1/c2 và overlap độc lập; còn thiếu after c3/phân xử cuối. QC: Hold tạm thời.**
 
 ## Dữ liệu và cách thực hiện
 
 Gói g01 có ba video tổng hợp 16 giây, 30 fps; mỗi video đi cùng ba ảnh tổng hợp và một ảnh LaPa. Phần C dùng video `g01-c3` và bốn ảnh liên quan; `driver_id=drv-g01`, face UID phân biệt `g01-c3-drv` và `g01-c3r-drv`. Ảnh LaPa chỉ gán mặt được chỉ định gần tâm (343,394). Video/ảnh ở lại máy, không đưa vào bài nộp.
 
-Codex hỗ trợ gán từ quan sát các ảnh được cung cấp, contact sheet và frame liền trước/sau các thay đổi nhìn thấy. Không dùng gold, nhãn gốc LaPa hoặc dịch vụ nhận diện bên ngoài. Nhãn được chuyển thành XML nhập vào hai task CVAT thật, sau đó export lại annotations-only. Chuẩn hóa và checker chạy từ ZIP export đã làm sạch metadata, không từ XML nhập.
+Codex hỗ trợ tạo task lên cvat online. Đã gán từ quan sát các ảnh được cung cấp, contact sheet và frame liền trước/sau các thay đổi nhìn thấy. Không dùng gold, nhãn gốc LaPa hoặc dịch vụ nhận diện bên ngoài. Nhãn được chuyển thành XML nhập vào hai task CVAT thật, sau đó export lại annotations-only. Chuẩn hóa và checker chạy từ ZIP export đã làm sạch metadata, không từ XML nhập.
 
 ## Các ca khó của c3
 
@@ -31,12 +31,16 @@ Codex hỗ trợ gán từ quan sát các ảnh được cung cấp, contact she
 | Issue chuẩn hóa | 0 | Chưa có |
 | Blocker / error / review từ checker | 0 / 0 / 3 | Chưa có |
 
-Ba cờ `VISIBILITY_MIN` liên quan mắt trái anchor 170 và hai cụm lông mày LaPa. Chúng là yêu cầu xem lại nhãn ước lượng, chưa phải ba lỗi đã xác nhận. Danh sách bằng chứng đã chuẩn bị cho reviewer; chưa ghi quyết định hoặc ký tên thay Văn.
+Ba cờ `VISIBILITY_MIN` đã được review trong `qc/review_log.csv`: mắt trái anchor 170 giữ occluded + hand nhờ frame 150–160 và 178–200; hai cụm lông mày LaPa không có contour đủ để xác nhận ước lượng, đề nghị Minh đổi 10 điểm sang outside + hair và xuất after mới. Đây là kết luận visibility từ ảnh, không phải sai số so gold. Chưa đánh dấu fixed khi Minh chưa sửa trên server.
 
 ## Đồng thuận, QC và hạn chế
 
 Các ZIP c1 tải lần đầu trùng nhau nên không được dùng làm bằng chứng cải thiện. Sau đó Vũ bổ sung state before trên nhánh vu, commit e70f4d3. Đối chiếu bản này với after cho thấy chỉ frame193–194 thay đổi hai thuộc tính: review_reason từ none sang occlusion và can_review từ false sang true. Landmark giữ nguyên là phù hợp với việc không sửa phần đó. Mỗi lượt đủ480 frame/200 điểm, normalize0 issue; before có4 review và after có3, đều0 blocker/0 error. Cờ UNKNOWN_NO_REASON tại193–194 đã hết; ba cờ về event cắt biên và visibility LaPa còn chờ reviewer. Đây là số cờ checker, chưa phải tỉ lệ lỗi đã xác nhận hoặc accuracy.
 
-Còn chờ before c2, after c2/c3 và overlap c1-r2 độc lập. Chưa chạy so đồng thuận hoặc tính tỉ lệ lỗi trước/sau của nhóm. Quyết định QC cuối còn chờ coverage đầy đủ, phân xử và phiếu review. Số mẫu frame, điểm và event phải tính riêng; không dùng số flag làm số lỗi đã xác nhận.
+Đã nhận c2 before/after từ CVAT Online, mỗi lượt 480 frame và 200 điểm/4 ảnh; normalize 0 issue và checker 0 flag. Sau tự review chưa xác nhận lỗi c2 nên after giữ nhãn và được export mới từ server. Before đủ nhóm có 1.440 frame/600 điểm, 0 issue, 7 review. Sau cùng toàn nhóm chưa có vì thiếu after c3; không tính tỷ lệ cải thiện nhóm từ phần after c1/c2.
+
+Overlap c1-r2 được gán từ pixel và chốt ZIP trước khi so với c1 của Vũ. Đo `compare --intersect` với c1 after cho mắt trái/phải/tổng hợp agreement 100%, mouth 85,83%, event F1 0,8, landmark 147/150 điểm trong dung sai (NME 0,006754); 114/480 frame khác ít nhất một trường. Các số này đo đồng thuận annotator, không phải accuracy. Khác biệt miệng nằm ở 71–109 (yawn/talk) và 331–359 (other_open/yawn); gaze khác ở các đoạn mắt nhắm. Giữ reference gaze unknown vì không nhìn được hướng mắt; giữ nguyên overlap để bảo toàn phép đo. Miệng/event và 3 vị trí landmark lệch còn chờ người phân xử, không chọn một nhãn chỉ vì xuất hiện ở reference.
+
+Phiếu QC 54 dòng và review_log 7 dòng đã có, các điều kiện chưa đạt được ghi fail/unresolved có bằng chứng. CLI cho Hold tạm thời với sample_n=0/rates=null do mẫu kiểm toán nhóm cuối và reference phân xử chưa hoàn tất; không diễn giải 0 như không có lỗi. Minh cần xuất after c3, cùng Vũ phân xử các ca c1 và cập nhật mẫu số frame/điểm/event riêng trước khi quyết định QC cuối. Không lấy số flag làm số lỗi đã xác nhận.
 
 Nhãn do công cụ hỗ trợ vẫn cần thành viên kiểm lại, nhất là visibility của tóc/che khuất và đoạn blur. Checker chỉ kiểm quy tắc/cấu trúc; chưa có accuracy so gold. Dữ liệu tổng hợp không đại diện cho hệ thống lái xe thực tế. Khi nhận đủ ZIP, cập nhật bảng số liệu, kết quả compare --intersect, cách phân xử và quyết định Release/Hold/Rework có bằng chứng.
