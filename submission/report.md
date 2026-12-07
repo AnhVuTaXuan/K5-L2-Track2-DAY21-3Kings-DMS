@@ -1,6 +1,6 @@
 # Báo cáo Day21 — 3Kings / g01
 
-**Bản nháp ngày 07/12/2026: có before c3 và bộ c1 Vũ bàn giao; state before c1 chưa xác minh. Chưa chốt QC nhóm và chưa sẵn sàng nộp.**
+**Bản nháp ngày 07/12/2026: có before c3 và đủ before/after c1 của Vũ. Chưa chốt QC nhóm và chưa sẵn sàng nộp.**
 
 ## Dữ liệu và cách thực hiện
 
@@ -35,8 +35,8 @@ Ba cờ `VISIBILITY_MIN` liên quan mắt trái anchor 170 và hai cụm lông m
 
 ## Đồng thuận, QC và hạn chế
 
-Vũ đã gửi bốn ZIP c1 dưới hai nhãn before/after. Kiểm SHA-256 của ZIP và XML cho thấy hai file state giống hệt nhau và hai file landmark giống hệt nhau. Cả hai bộ chuẩn hóa có 480 frame/200 điểm; checker 0 blocker, 0 error, 3 review. Tuy nhiên ảnh bàn giao mô tả state before còn cờ193–194, after đã sửa; dữ liệu hiện có đều không còn cờ193–194. Vì vậy tạm nhận bộ hiện có làm after như mô tả, giữ state before ở khu vực chờ xác minh, không tính đây là bằng chứng cải thiện trước/sau. Landmark không nhất thiết phải khác nhau nếu không được sửa. Cần Vũ gửi đúng state before đã lưu trước sửa.
+Các ZIP c1 tải lần đầu trùng nhau nên không được dùng làm bằng chứng cải thiện. Sau đó Vũ bổ sung state before trên nhánh vu, commit e70f4d3. Đối chiếu bản này với after cho thấy chỉ frame193–194 thay đổi hai thuộc tính: review_reason từ none sang occlusion và can_review từ false sang true. Landmark giữ nguyên là phù hợp với việc không sửa phần đó. Mỗi lượt đủ480 frame/200 điểm, normalize0 issue; before có4 review và after có3, đều0 blocker/0 error. Cờ UNKNOWN_NO_REASON tại193–194 đã hết; ba cờ về event cắt biên và visibility LaPa còn chờ reviewer. Đây là số cờ checker, chưa phải tỉ lệ lỗi đã xác nhận hoặc accuracy.
 
-Còn chờ state before c1 thật, before c2, after c2/c3 và overlap c1-r2 độc lập. Chưa chạy so đồng thuận hoặc tính tỉ lệ lỗi trước/sau của nhóm. Quyết định QC cuối còn chờ coverage đầy đủ, phân xử và phiếu review. Số mẫu frame, điểm và event phải tính riêng; không dùng số flag làm số lỗi đã xác nhận.
+Còn chờ before c2, after c2/c3 và overlap c1-r2 độc lập. Chưa chạy so đồng thuận hoặc tính tỉ lệ lỗi trước/sau của nhóm. Quyết định QC cuối còn chờ coverage đầy đủ, phân xử và phiếu review. Số mẫu frame, điểm và event phải tính riêng; không dùng số flag làm số lỗi đã xác nhận.
 
 Nhãn do công cụ hỗ trợ vẫn cần thành viên kiểm lại, nhất là visibility của tóc/che khuất và đoạn blur. Checker chỉ kiểm quy tắc/cấu trúc; chưa có accuracy so gold. Dữ liệu tổng hợp không đại diện cho hệ thống lái xe thực tế. Khi nhận đủ ZIP, cập nhật bảng số liệu, kết quả compare --intersect, cách phân xử và quyết định Release/Hold/Rework có bằng chứng.

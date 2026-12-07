@@ -2,6 +2,10 @@
 
 ## Phần Minh / gói g01 ngày 07/12/2026
 
+**Cập nhật sau khi Vũ push e70f4d3:** đã nhận state before đúng từ nhánh vu; đối chiếu toàn bộ480 frame chỉ thấy review_reason/can_review đổi tại193–194. Normalize before/after đều0 issue; checker before4 review, after3 review, đều0 blocker/0 error; đúng1 cờ UNKNOWN_NO_REASON đã hết,0 cờ mới,3 cờ còn lại. Kiểm gộp before c1+c3 được960 frame/400 điểm,0 issue chuẩn hóa,0 blocker/0 error/7 review; còn thiếu c2. Đây là kiểm dữ liệu thật, không phải accuracy hoặc sign-off của Văn. Các ghi chú thiếu before dưới đây là lịch sử lượt nhận file Downloads trước khi Vũ bổ sung.
+
+Kiểm lại sau lượt nhận GitHub: pytest84 passed,1 skipped trong22,04 giây; demo offline PASS (fixture). Audit xác nhận XML của bốn ZIP c1 trong submission khớp chính xác các đầu vào normalize/check; ZIP before gốc của Vũ giữ nguyên, metadata tài khoản sạch và không có media.
+
 Nhận c1 từ Vũ cùng ngày: bốn file gốc tạo thành hai cặp SHA-256 trùng nhau. Normalize bộ đang có đạt 480 frame/4 ảnh/200 điểm, 0 issue; checker 0 blocker/0 error/3 review. Đã đối chiếu frame193–194: cả hai state đều có review_reason=occlusion, can_review=true và không còn cờ193–194, không khớp ghi chú before còn cờ trong ảnh bàn giao. Chỉ nhận state hiện có vào after; rút state before chưa xác minh khỏi bài nộp và giữ nguyên raw. Không dùng phép so bản trùng nhau làm số liệu cải thiện. Mã toolkit/workflow không đổi trong lượt nhận dữ liệu này.
 
 Windows, Python 3.11.7, CVAT Community 2.81.0 local tại cổng 8090; dms_lab 1.1.0, guideline dms-lab-v1.1.
