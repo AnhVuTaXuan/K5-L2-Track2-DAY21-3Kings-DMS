@@ -1,5 +1,26 @@
 # Test results (run for real, 2026-11-30)
 
+## Phần Minh / gói g01 ngày 07/12/2026
+
+Windows, Python 3.11.7, CVAT Community 2.81.0 local tại cổng 8090; dms_lab 1.1.0, guideline dms-lab-v1.1.
+
+Kiểm lại trước khi push nhánh `minh` ngày 07/12/2026: pytest 84 passed, 1 skipped (14,96 giây); demo offline PASS. Audit các tệp chuẩn bị công bố đạt: hai ZIP đúng nhãn c3, 480 frame/200 điểm, owner/assignee rỗng, không kèm media; ba đề nghị review vẫn unresolved và chưa có reviewer ký.
+
+| Kiểm | Kết quả thực tế |
+|---|---|
+| `prepare` g01 | Ba video 480 frame, CFR 30/1, hash khớp; không lỗi manifest. |
+| `preflight --cvat off` | 24 PASS, 0 FAIL, 0 WARN. |
+| `preflight --cvat on` | 25 kiểm tra, 1 FAIL do CLI chưa có credential; phiên Chrome đăng nhập sẵn vẫn tạo/nhập/export thành công. Không coi đăng nhập trình duyệt là PASS auth CLI. |
+| `pytest -q` với `PYTHONUTF8=1` | 84 passed, 1 skipped. Lượt đầu không bật UTF-8 có một lỗi đọc HTML theo cp1252; chạy lại bằng UTF-8 đã qua, không sửa code thư viện để che lỗi. |
+| `demo rehearse --mode offline` | PASS, fixture only. Không dùng kết quả fixture làm số liệu nhãn c3. |
+| CVAT thật, phần C | Tạo hai project/task đúng schema; nhập nhãn quan sát từ pixel; export state CVAT for video 1.1 và landmark CVAT for images 1.1, Save images=false. |
+| ZIP sạch c3 → normalize/check | 480 state frame, 200 điểm/4 face, 1 event ngáp 282–311; normalize 0 issue; check 0 blocker, 0 error, 3 review VISIBILITY_MIN. |
+| Đối chiếu dữ liệu | Đủ ID 0–49 duy nhất mỗi ảnh; mắt nhắm 15 frame không có positive event; ngáp đủ 30 frame và trả false ở 312; outside có x/y rỗng, occluded giữ tọa độ. |
+| Bảo toàn và riêng tư | Raw byte-identical với ZIP tải từ CVAT; ZIP chia sẻ chỉ có annotations.xml, owner/assignee đã làm sạch. |
+| Workflow của Minh | Từ chối ZIP kèm media và tên task lệch; bước nhóm từ chối thiếu c1/c2, không tạo báo cáo nhóm giả. |
+
+Chưa thực hiện: review độc lập của Văn, sửa/export after theo review, kiểm gộp đủ nhóm, compare overlap, quyết định QC cuối, demo live, commit/push/tag hoặc nộp LMS. File kiểm chứng cục bộ: work/minh_setup/verification.json.
+
 Machine: macOS 26 (Darwin 25.5, Apple Silicon). CVAT Community 2.75.1 (Docker, localhost:8080). No GPU.
 
 ## Kiểm lại sau khi sửa xác thực và rubric ngày 06/12/2026
