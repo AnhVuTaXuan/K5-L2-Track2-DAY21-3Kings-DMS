@@ -246,3 +246,10 @@ Tests: 81 passed, 1 skipped; demo rehearse offline PASS.
 - Reproduced normalize/check/compare/QC from `submission/exports` and portable `submission/manifest`: saved normalized CSVs, agreement metrics and QC decisions match. Manifest preserves package clip/source mapping; c3 image task_frame0-3 verified against actual export, local task IDs omitted.
 - QC uses a targeted paired follow-up sample: **2 frame units, 10 point units, 8 finalized event-duration/boundary cases**; evidence recorded per unit in audit CSVs. One unresolved yawn case excluded from event denominator and retained as critical. **Hold before and after**; no batch accuracy, exhaustive semantic audit or human release sign-off claimed.
 - B's original review identity/decisions retained. C's follow-up correction fields and updated C3r A6 record identify Codex-assisted export verification; original A6 review retained in previous_* columns. Position audits and c1 adjudication remain open.
+
+## Submission cleanup (2026-12-07)
+
+- Removed 23 superseded per-member reports, provisional review candidates/QC input and duplicate internal receipts from submission. Group before/after reports, required deliverables and supporting QC evidence retained; original toolkit/source/tests retained.
+- Corrected landmark audit evidence references to the shipped review log and after ZIP. Packaging no longer copies the removed internal finalization receipt.
+- `python -m pytest -q`: **84 passed, 1 skipped** (13.01 s); `python -m dms_lab demo rehearse --mode offline`: **PASS**, fixture only. No live demo run.
+- Reproduced all group normalize/check/compare/QC outputs from the cleaned submission: 14 annotations-only ZIPs, 1,440 frames/600 points per phase, 0 normalization issues, review flags 7 -> 4. Frozen overlap hashes unchanged. Group QC remains **Hold**; cleanup does not adjudicate open cases.

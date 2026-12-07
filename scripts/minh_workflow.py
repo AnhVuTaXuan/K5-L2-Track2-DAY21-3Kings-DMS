@@ -1,4 +1,4 @@
-"""Minh's Day21 handoff: validate/redact incoming ZIPs, run the supplied CLI.
+"""Day21 group workflow: validate/redact incoming ZIPs, run the supplied CLI.
 
 No annotation generation or CVAT writes. Group steps fail closed on missing files.
 Run from the repository root using .venv/Scripts/python.exe.
@@ -137,7 +137,7 @@ def package() -> None:
     for name in ['review_log.csv', 'agreement.json', 'qc_form.csv', 'qc_summary.json',
                  'qc_input_before.yaml', 'qc_input_after.yaml', 'adjudication.csv',
                  'overlap_frozen_sha256.json', 'state_fix_audit.csv', 'landmark_fix_audit.csv',
-                 'event_audit.csv', 'minh_finalization.json']:
+                 'event_audit.csv']:
         source = ROOT / 'qc' / name
         if source.exists():
             shutil.copy2(source, target / 'qc' / name)

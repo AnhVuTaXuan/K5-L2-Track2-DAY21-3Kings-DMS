@@ -24,6 +24,7 @@ Bài nộp hoàn chỉnh của **Nhóm 3Kings** cho gói dữ liệu **`day21-g0
 * `normalized/`: đầu ra chuẩn hóa từ 6 ZIP `after` (`1.440` frame state, `600` điểm landmark, `12` face, `0` lỗi chuẩn hóa).
 * `qc/before/` & `qc/after/`: báo cáo kiểm tra tự động của cả nhóm (`0` blocker, `0` error; flag `review` giảm từ `7` xuống `4`).
 * `qc/review_log.csv`, `qc/adjudication.csv`, `qc/qc_form.csv`, `qc/agreement.json`, `qc/qc_summary.json`: hồ sơ review, phân xử bất đồng, đo đồng thuận và quyết định QC (**`Hold`**).
+* `qc/qc_input_before.yaml`, `qc/qc_input_after.yaml`, ba bảng `*_audit.csv` và `qc/overlap_frozen_sha256.json`: đầu vào tái lập QC, bằng chứng theo từng mẫu và hash bảo toàn bản gán độc lập.
 * `report.md`: báo cáo chi tiết ca khó, số liệu trước/sau, đồng thuận và hạn chế.
 
 ## Lệnh chạy lại để tái lập kết quả
