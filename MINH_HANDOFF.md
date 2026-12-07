@@ -4,7 +4,9 @@ Ngày thực hiện: 07/12/2026, UTC+7. Đây là bàn giao phần C và chuẩn
 
 ## Bản bàn giao trên GitHub
 
-Nhánh `minh` có hai ZIP sạch tại `submission/exports/before/`, báo cáo c3 tại `submission/qc/minh_before/` và danh sách cờ chờ duyệt tại `submission/qc/minh_review_candidates.csv`. Prompt riêng cho Vũ/Văn ở `HANDOFF_PROMPTS.md`.
+Hai ZIP sạch before c3 nằm tại `submission/exports/before/`, báo cáo c3 tại `submission/qc/minh_before/` và danh sách cờ chờ duyệt tại `submission/qc/minh_review_candidates.csv`. Prompt riêng cho Vũ/Văn ở `HANDOFF_PROMPTS.md`.
+
+Cập nhật nhận c1: bốn ZIP Vũ gửi tạo thành hai cặp giống hệt nhau. Ảnh bàn giao nói state before còn cờ193–194, after đã sửa; hai file state nhận được đều không còn cờ này. Đã nhận bộ hiện có vào after và giữ landmark before như đã gửi; state before chưa được đưa vào bài nộp. Cần đúng ZIP state lưu trước sửa. Xem `submission/qc/vu_after/RECEIPT.md`; không suy ra đã cải thiện từ hai bản giống nhau.
 
 Các đường dẫn `localhost` dưới đây chỉ mở được trên máy Minh. Máy thành viên khác phải setup CVAT/data riêng. Nếu cần dựng lại thư mục làm việc từ bản clone mới, sau setup có thể nhận hai ZIP c3 bằng `python scripts/minh_workflow.py ingest --stage before --source submission/exports/before` trong venv; không nhận raw chứa thông tin cá nhân.
 
@@ -77,8 +79,8 @@ Hai tài liệu trong `submission/` hiện là bản nháp có dữ liệu c3. H
 
 ## Còn chờ
 
-- 4 ZIP before của c1/c2 để chạy kiểm gộp.
-- Review của Văn, sửa và 6 ZIP after của các chủ clip.
+- Đúng ZIP state before c1 và 2 ZIP before c2 để chạy kiểm gộp.
+- Review của Văn, sửa nếu cần và 4 ZIP after c2/c3; bộ c1 đã nhận nhưng chưa có sign-off review.
 - 2 ZIP overlap c1-r2 độc lập của Văn.
 - Số mẫu/lỗi đã xác nhận, phiếu QC và quyết định cuối.
 

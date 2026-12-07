@@ -2,6 +2,8 @@
 
 ## Phần Minh / gói g01 ngày 07/12/2026
 
+Nhận c1 từ Vũ cùng ngày: bốn file gốc tạo thành hai cặp SHA-256 trùng nhau. Normalize bộ đang có đạt 480 frame/4 ảnh/200 điểm, 0 issue; checker 0 blocker/0 error/3 review. Đã đối chiếu frame193–194: cả hai state đều có review_reason=occlusion, can_review=true và không còn cờ193–194, không khớp ghi chú before còn cờ trong ảnh bàn giao. Chỉ nhận state hiện có vào after; rút state before chưa xác minh khỏi bài nộp và giữ nguyên raw. Không dùng phép so bản trùng nhau làm số liệu cải thiện. Mã toolkit/workflow không đổi trong lượt nhận dữ liệu này.
+
 Windows, Python 3.11.7, CVAT Community 2.81.0 local tại cổng 8090; dms_lab 1.1.0, guideline dms-lab-v1.1.
 
 Kiểm lại trước khi push nhánh `minh` ngày 07/12/2026: pytest 84 passed, 1 skipped (14,96 giây); demo offline PASS. Audit các tệp chuẩn bị công bố đạt: hai ZIP đúng nhãn c3, 480 frame/200 điểm, owner/assignee rỗng, không kèm media; ba đề nghị review vẫn unresolved và chưa có reviewer ký.

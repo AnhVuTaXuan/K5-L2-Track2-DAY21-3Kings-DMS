@@ -15,6 +15,7 @@ Trước tiên kiểm tra repo/môi trường/CVAT hiện có và đọc AGENTS.
 Phần Minh đã có trên nhánh minh: hai ZIP annotations-only before c3 trong submission/exports/before/, báo cáo riêng c3 trong submission/qc/minh_before/, danh sách đề nghị review trong submission/qc/minh_review_candidates.csv, script scripts/minh_workflow.py và README/report bản nháp. Kết quả c3 là 480 frame, 4 ảnh, 200 điểm; normalize 0 issue, check 0 blocker/0 error/3 review visibility. Đây chưa phải bài nhóm hoàn chỉnh hoặc quyết định Release.
 
 Việc của tôi:
+Cập nhật bàn giao: đã nhận c1 dưới nhãn before/after nhưng hai file state giống hệt và đều không còn cờ193–194, chưa khớp ghi chú before còn cờ này. Ưu tiên tìm đúng ZIP state before đã lưu trước sửa và bàn giao lại; không dựng lại nhãn/lỗi để giả làm lịch sử. Bộ hiện có nằm ở submission/exports/after, xem submission/qc/vu_after/RECEIPT.md. Nếu c1 đã gán xong thì kiểm và dùng lại, không làm lại chỉ vì các bước mô tả bên dưới.
 1. Setup môi trường và CVAT local; prepare gói thật, kiểm preflight. Không nhầm đăng nhập Chrome với auth CLI; nếu CLI chưa có credential nhưng Chrome đã đăng nhập, có thể dùng UI và ghi rõ cách thực hiện.
 2. Chạy dry-run python -m dms_lab create-tasks --clips c1, rồi --clips c1 --apply. Tôi cho phép tạo task và nhập/sửa nhãn trong phần c1 của lab này; giữ đúng phạm vi day21-g01, không đụng task khác. Dùng lại task đúng dữ liệu nếu đã tồn tại.
 3. Gán video c1 và 4 ảnh landmark theo guideline, dựa trên pixel, không tra gold. role=driver, driver_id=drv-g01. Landmark face_uid=g01-c1-drv; ảnh thật g01-c1r-drv, chỉ gán mặt gần tâm (336,348). Đủ 7 skeleton/50 ID cùng group với face box; visibility và event phải có căn cứ.
@@ -31,6 +32,8 @@ Tuyệt đối không bịa số liệu, độ chính xác hoặc review/sign-of
 
 ```text
 Tôi là Văn, thành viên B, annotator c2, người gán overlap c1-r2 độc lập và reviewer/QC của nhóm 3Kings, nhóm 21, Lab Day21 DMS. Hãy thực hiện phần việc của tôi trên máy này, bảo toàn tính độc lập của overlap.
+
+Nhánh minh hiện có nhãn c1 Vũ bàn giao trong submission/. Không mở/đọc/so sánh bất kỳ nhãn c1 của Vũ trước khi hoàn tất gán độc lập và đo đồng thuận; khi khảo sát repo tránh phân tích các ZIP đó. Đọc source guideline và gói ảnh/video để tự gán c1-r2.
 
 Repo chung: https://github.com/AnhVuTaXuan/K5-L2-Track2-DAY21-3Kings-DMS
 Nhánh bàn giao của Minh: minh. Mã gói g01, driver_id=drv-g01; không đổi thành g21.

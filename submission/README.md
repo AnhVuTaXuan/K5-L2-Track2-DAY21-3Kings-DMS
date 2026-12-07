@@ -1,6 +1,6 @@
 # Day21 — 3Kings, nhóm 21, gói g01
 
-**BẢN NHÁP — CHƯA ĐỦ BÀI NHÓM ĐỂ NỘP.** Hiện mới hoàn thành lượt đầu phần C (c3) và chuẩn bị workflow nhận ZIP. Chưa có số liệu after hoặc đồng thuận.
+**BẢN NHÁP — CHƯA ĐỦ BÀI NHÓM ĐỂ NỘP.** Đã có before c3 và bộ c1 Vũ bàn giao. Hai cặp ZIP c1 giống hệt nhau, trong khi Vũ mô tả state before còn cờ193–194 và after đã sửa. Chỉ giữ state c1 ở after, chờ đúng bản state before; landmark before/after giữ như đã nhận. Chưa có số liệu cải thiện hoặc đồng thuận của nhóm.
 
 ## Phiên bản đã dùng
 
@@ -12,7 +12,7 @@
 
 | Thành viên | Đóng góp |
 |---|---|
-| A — Vũ | Theo phân công: c1, sửa c1, kiểm cấu trúc và nộp. Chưa nhận ZIP để xác nhận hoàn thành. |
+| A — Vũ | Đã gửi bốn ZIP c1 dưới nhãn before/after và ghi chú đã sửa cờ193–194. Hai bộ nhận được giống hệt; bộ state hiện có phù hợp mô tả after, chưa xác minh được state before. Còn chờ đúng bản before và review. |
 | B — Văn | Theo phân công: c2, c1-r2 độc lập, review/phân xử và phiếu QC. Chưa nhận ZIP/quyết định review. |
 | C — Minh | Phần C được Codex hỗ trợ gán c3 từ quan sát pixel; đã tạo task, nhập và export thật, làm sạch ZIP, normalize/check c3; chuẩn bị workflow Data Engineer và báo cáo nháp. Cần thành viên C kiểm lại nhãn và nắm cách làm. |
 
@@ -50,3 +50,5 @@ Xem `MINH_HANDOFF.md` về lệnh ingest/làm sạch ZIP và điều kiện mỗ
 ## Kiểm chứng hiện tại
 
 `prepare` và preflight offline đạt; pytest 84 passed, 1 skipped; diễn tập demo offline PASS (chỉ chứng minh pipeline fixture). Dữ liệu c3 export thật: 480 state frame, 200 điểm/4 ảnh, normalize 0 issue; check 0 blocker, 0 error, 3 cờ review visibility. Chưa có gold hoặc accuracy.
+
+C1 nhận từ Vũ: normalize 480 frame/4 ảnh/200 điểm, 0 issue; checker 0 blocker, 0 error, 3 review. Frame193–194 không còn cờ trong cả hai file state đã tải. Không dùng phép so hai bản giống nhau làm bằng chứng đã sửa lỗi. Xem `qc/vu_after/RECEIPT.md`.
