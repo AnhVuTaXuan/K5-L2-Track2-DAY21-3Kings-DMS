@@ -8,7 +8,7 @@ Bài nộp hoàn chỉnh của **Nhóm 3Kings** cho gói dữ liệu **`day21-g0
 |---|---|---|---|
 | **Tạ Xuân Anh Vũ** | `2A202603173` | Nhóm trưởng / Annotator A (`c1`) | Thiết lập repo nhóm, tạo task và gán nhãn `c1` (video state + 4 ảnh landmark gồm ảnh thật LaPa), sửa lỗi `review_reason`/`can_review` tại frame `193–194` cho lượt `after`, rà soát cấu trúc bài nộp và gắn tag `day21-submission`. |
 | **Trần Anh Văn** | `2A202603058` | Annotator B (`c2`) / Overlap (`c1-r2`) / Reviewer | Gán nhãn `c2` (video + 4 ảnh landmark), gán độc lập bản overlap `c1-r2` (video + 3 ảnh tổng hợp), thực hiện review các cờ trong `qc/review_log.csv` (7 dòng), lập bảng phân xử `qc/adjudication.csv` (4 ca) và điền phiếu `qc/qc_form.csv` (54 dòng). |
-| **Đinh Hữu Minh** | `2A202603129` | Annotator C (`c3`) / Data Engineer / Report | Gán nhãn `c3` (video + 4 ảnh landmark), sửa visibility `p0–p9` trên ảnh LaPa `c3r` theo kết quả review và xuất lại `c3 after`, gom đủ 14 ZIP toàn nhóm, chạy pipeline `normalize`/`check`/`compare`/`qc` và tổng hợp số liệu báo cáo. |
+| **Đinh Hữu Minh** | `2A202603129` | Annotator C (`c3`) / Data Engineer / Report | Gán nhãn `c3` (video + 4 ảnh landmark), sửa visibility `p0–p9` trên ảnh LaPa `c3r` theo kết quả review và xuất lại `c3 after`; đã rà soát thủ công, xác nhận nhãn hiện hành và hoàn tất A7 của `c3`/`c3r`. Gom đủ 14 ZIP toàn nhóm, chạy pipeline `normalize`/`check`/`compare`/`qc` và tổng hợp số liệu báo cáo. |
 
 ## Phiên bản công cụ
 

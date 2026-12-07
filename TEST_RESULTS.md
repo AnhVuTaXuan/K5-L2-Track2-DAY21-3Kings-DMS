@@ -245,7 +245,7 @@ Tests: 81 passed, 1 skipped; demo rehearse offline PASS.
 - All **14 submission ZIPs** pass CRC, contain annotations.xml only, have matching task names, and empty owner/assignee values. Landmark images each retain 50 point IDs and seven skeletons. Both overlap ZIPs match B's frozen SHA256 exactly.
 - Reproduced normalize/check/compare/QC from `submission/exports` and portable `submission/manifest`: saved normalized CSVs, agreement metrics and QC decisions match. Manifest preserves package clip/source mapping; c3 image task_frame0-3 verified against actual export, local task IDs omitted.
 - QC uses a targeted paired follow-up sample: **2 frame units, 10 point units, 8 finalized event-duration/boundary cases**; evidence recorded per unit in audit CSVs. One unresolved yawn case excluded from event denominator and retained as critical. **Hold before and after**; no batch accuracy, exhaustive semantic audit or human release sign-off claimed.
-- B's original review identity/decisions retained. C's follow-up correction fields and updated C3r A6 record identify Codex-assisted export verification; original A6 review retained in previous_* columns. Position audits and c1 adjudication remain open.
+- B's original review identity/decisions retained. C's follow-up correction fields record export verification; original C3r A6 review retained in previous_* columns. At this stage, position audits and c1 adjudication remained open; the later owner review is recorded below.
 
 ## Submission cleanup (2026-12-07)
 
@@ -253,3 +253,10 @@ Tests: 81 passed, 1 skipped; demo rehearse offline PASS.
 - Corrected landmark audit evidence references to the shipped review log and after ZIP. Packaging no longer copies the removed internal finalization receipt.
 - `python -m pytest -q`: **84 passed, 1 skipped** (13.01 s); `python -m dms_lab demo rehearse --mode offline`: **PASS**, fixture only. No live demo run.
 - Reproduced all group normalize/check/compare/QC outputs from the cleaned submission: 14 annotations-only ZIPs, 1,440 frames/600 points per phase, 0 normalization issues, review flags 7 -> 4. Frozen overlap hashes unchanged. Group QC remains **Hold**; cleanup does not adjudicate open cases.
+
+## Minh owner review completed (2026-12-07)
+
+- Minh explicitly confirmed in chat that he manually reviewed the delivered work. Recorded this owner acceptance for c3/c3r in review_log.csv and closed the two A7 owner-review items in qc_form.csv. Original B result/reviewer/time/evidence preserved in previous_* columns; no independent B re-signoff claimed.
+- Current C responsibility fields use `C - Minh`; manual review is recorded separately. Annotation ZIPs, normalized data and measured agreement/error counts unchanged. The remaining open group cases concern c1/c1r; group QC remains **Hold**.
+- `python -m pytest -q`: **84 passed, 1 skipped** (12.12 s). `python -m dms_lab demo rehearse --mode offline`: **PASS**, fixtures only; no live demo.
+- Full submitted normalize/check/compare/QC reproduction PASS: each phase 1,440 state frames/600 points, normalization 0 issues, review flags 7 -> 4; overlap hashes match the frozen independent exports.

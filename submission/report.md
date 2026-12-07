@@ -72,4 +72,6 @@ Trên mẫu kiểm toán theo dõi lỗi (`qc/qc_input_before.yaml` → `qc/qc_i
 
 1. **Không có ground truth (gold):** Các chỉ số `compare` chỉ phản ánh mức độ đồng thuận giữa hai annotator (`c1` và `c1-r2`), không đại diện cho độ chính xác (accuracy) tuyệt đối.
 2. **Mẫu kiểm toán theo dõi lỗi có chủ đích:** Tỷ lệ giảm lỗi `100% → 0%` chỉ áp dụng trên tập mẫu lỗi đã biết trong `qc/*_audit.csv`, không suy rộng thành tỷ lệ lỗi toàn bộ 1.440 frame.
-3. **Các mục cần tiếp tục phân xử:** Một số đoạn tranh chấp ngữ nghĩa (`mouth`/`yawn` ở `c1` frame `71–109` và `331–359`), 3 vị trí landmark lệch giữa `c1` và `c1-r2`, cùng bước kiểm tra chi tiết vị trí `A7` trên phiếu `qc_form.csv` cần được rà soát bổ sung nếu nhóm chuyển từ trạng thái `Hold` sang `Release`.
+3. **Các mục cần tiếp tục phân xử:** Một số đoạn tranh chấp ngữ nghĩa (`mouth`/`yawn` ở `c1` frame `71–109` và `331–359`), 3 vị trí landmark lệch giữa `c1` và `c1-r2`, hai cụm visibility `c1r` và các mục `A7` của `c1`/`c1r` cần được rà soát bổ sung nếu nhóm chuyển từ trạng thái `Hold` sang `Release`.
+
+**Hoàn tất phần Minh ngày 07/12/2026:** Minh đã xác nhận rà soát thủ công nhãn hiện hành của video `c3` và bốn ảnh landmark, gồm ảnh LaPa `c3r`. Hai mục `A7` của `c3`/`c3r` được cập nhật pass theo xác nhận của chủ nhãn; kết quả review trước đó được giữ trong các cột `previous_*` của phiếu QC. Nhãn và số liệu đo giữ nguyên vì không phát sinh yêu cầu sửa thêm. Phần rà soát này không thay cho quyết định phân xử các ca `c1` của nhóm.

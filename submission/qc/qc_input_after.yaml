@@ -26,7 +26,10 @@ notes:
   excluded from denominator and remains1 critical unresolved. EV04 mouth state remains
   unresolved though eventfalse at29frames is agreed. event_audit.csv.
 - After0 errors means no remaining confirmed errors in these targeted units only.
-  No complete positional audit, gold accuracy, all-events recall, or human release
+  No complete group positional audit, gold accuracy, all-events recall, or group release
   sign-off claimed.
-- 'Hold: c1 mouth/yawn and landmark adjudication, c1r visibility, c3 positional/reference
-  audit still pending. See adjudication.csv and qc_form.csv.'
+- C3/c3r owner manual review confirmed by Minh in chat on 2026-12-07; A7 owner acceptance
+  recorded in qc_form.csv. Label data unchanged; this is not B independent re-review
+  or a gold comparison.
+- 'Hold: c1 mouth/yawn and landmark adjudication, c1r visibility and remaining c1/c1r
+  A7 audit still pending. C3 owner review is complete. See adjudication.csv and qc_form.csv.'
