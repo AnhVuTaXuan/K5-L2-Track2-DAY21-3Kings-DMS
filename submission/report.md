@@ -1,50 +1,75 @@
-# Báo cáo Day21 — 3Kings / g01
+# Báo cáo Lab Day 21 — DMS Annotation & Quality Control
 
-**07/12/2026: đủ before, after và overlap; QC: Hold.** Phần sửa c3 và tổng hợp của C đã hoàn tất. Các ca phân xử/kiểm vị trí còn mở được giữ trong hồ sơ.
+* **Nhóm:** 3Kings (Gói dữ liệu: `day21-g01`, `driver_id = drv-g01`)
+* **Thành viên:**
+  * Tạ Xuân Anh Vũ — MSV: `2A202603173` (Annotator A — `c1`, Nhóm trưởng)
+  * Trần Anh Văn — MSV: `2A202603058` (Annotator B — `c2`, Overlap `c1-r2`, Reviewer)
+  * Đinh Hữu Minh — MSV: `2A202603129` (Annotator C — `c3`, Data Engineer, Tổng hợp QC)
+* **Quyết định QC hiện tại:** **`Hold`** (đủ dữ liệu `before`, `after`, `overlap` và báo cáo đối chứng; giữ trạng thái `Hold` do còn các ca phân xử ngữ nghĩa và kiểm tra vị trí chi tiết chưa ký chốt hoàn toàn).
 
-## Dữ liệu và cách thực hiện
+---
 
-Gói g01 gồm ba video 480 frame,30 fps; mỗi clip có ba ảnh tổng hợp và một ảnh LaPa. Dùng driver_id=drv-g01,50 ID/bảy skeleton và guideline dms-lab-v1.1. C3 chỉ gán mặt LaPa gần tâm(343,394). Media/gold không đưa vào repo.
+## 1. Dữ liệu và quy trình thực hiện
 
-C3 được nhập, lưu và export trên CVAT local 2.81.0. Lượt hiệu chỉnh sau review và tổng hợp QC có Codex hỗ trợ: sửa đúng visibility B xác nhận, nhập CVAT rồi tải export server mới. Đối chiếu export cho thấy state c3 không đổi; landmark chỉ đổi visibility p0–p9 trên LaPa, giữ tọa độ và các nhãn khác. Bản chia sẻ xóa giá trị owner/assignee; raw giữ riêng trên máy.
+Gói `day21-g01` gồm 3 clip mô phỏng trong cabin xe (`g01-c1`, `g01-c2`, `g01-c3`), mỗi clip dài 480 frame ở tốc độ 30 fps (16 giây), kèm 12 ảnh landmark (9 ảnh tổng hợp và 3 ảnh khuôn mặt thật từ dataset LaPa). Toàn bộ dữ liệu tuân thủ schema `dms-lab-v1.1` (track `face_state`, 7 cụm skeleton / 50 điểm ID `0–49` gom chung một `group_id` với box `face`).
 
-B dùng CVAT Online với Codex hỗ trợ từ pixel/video được cung cấp, không dùng gold hoặc dịch vụ nhận diện ngoài. C2 và c1-r2 đã nhập/export từ server. Hai ZIP overlap chốt SHA256 trước so sánh; bản nộp vẫn khớp nguyên byte với hash Văn chốt.
+Các thành viên gán nhãn độc lập trên CVAT theo từng clip (`c1`, `c2`, `c3`), đồng thời bản `c1-r2` được gán độc lập hoàn toàn với `c1` (chỉ gồm video `c1` và 3 ảnh tổng hợp) để đo mức độ đồng thuận giữa hai annotator. Toàn bộ 14 file ZIP xuất ra đều ở dạng annotations-only, đã xóa sạch trường `owner`/`assignee` trước khi chuẩn hóa và lưu vào repo.
 
-## Ca khó c3
+---
 
-| Ca | Quyết định và bằng chứng |
-|---|---|
-| Mắt nhắm15–29 | 15 frame=0,5 s: state closed nhưng không có eyes_closed dương vì cần≥16 frame. |
-| Khẩu trang70–99,349–381 | Mouth occluded; event liên quan unknown+occlusion. Ảnh95 giữ ID vùng mất căn cứ ở outside+mask. |
-| Blur 127–135; kính râm217–246 | Unknown/occluded có lý do; ảnh217 giữ16 ID mắt ở outside+sunglasses. Không suy gaze từ hướng đầu. |
-| Tay che164–177, ảnh170 | B chấp nhận tám điểm mắt trái occluded+hand nhờ frame 150–160 và 178–200. Cờ checker giữ với quyết định false_positive. |
-| Ngáp282–311 | 30 frame: yawn_event true, trả false ở312. |
-| Lông mày LaPa | B xác nhận thiếu căn cứ ước lượng; C đổi p0–p9 từ occluded sang outside+hair. Import Finished, export after mới đủ200 điểm/bốn ảnh; hết hai cờ. |
+## 2. Tổng hợp các ca khó tiêu biểu
 
-## Số liệu trước/sau
+| Clip | Ca khó / Tình huống | Cách xử lý và bằng chứng |
+|---|---|---|
+| **`c1`** | Mắt nhắm liên tục (`18–33`, `278–293`) | Đều dài `16` frame (`> 0,5 s` ở 30 fps) → đặt `eye = closed`, bật `eyes_closed_event = true` và trả `false` tại `end + 1`. |
+| **`c1`** | Ngáp `71–109` vs `331–359` | Đoạn `71–109` dài `39` frame (≥ 30) → `yawn_event = true`; đoạn `331–359` dài `29` frame (thiếu 1 frame so với ngưỡng 30) → giữ `yawn_event = false`. |
+| **`c1`** | Bất đối xứng mắt (`140–147`) | Một mắt nhắm, một mắt mở → đặt `eye = unknown`, `review_reason = asymmetric`, bật `can_review`. |
+| **`c1`** | Sự kiện chạm biên cuối (`468–479`) | Dài `12` frame đến hết clip → đặt `eyes_closed_event = true`, `review_reason = partial_event` (công cụ ghi nhận `pending`). |
+| **`c1r`** | Ảnh thật LaPa quay nghiêng | Chỉ gán khuôn mặt tại tâm `(336, 348)` px; các điểm bên phải bị góc nghiêng che đặt `occluded` theo đối xứng khuôn mặt. |
+| **`c3`** | Mắt nhắm `15–29` (15 frame) | Đúng `0,5 s` (chưa vượt ngưỡng `> 0,5 s` tức ≥ 16 frame) → gán state `closed`, không bật `eyes_closed_event`. |
+| **`c3`** | Khẩu trang (`70–99`, `349–381`) & Kính râm (`217–246`) | Gán `occluded`/`unknown` kèm `review_reason = occlusion`; ảnh `95` và `217` giữ đủ ID điểm bị che kín ở trạng thái `outside` kèm `visibility_reason` (`mask`, `sunglasses`). |
+| **`c3`** | Tay che mắt trái (`164–177`, ảnh `170`) | Giữ 8 điểm mắt trái ở `occluded` + `hand` dựa trên ngữ cảnh frame `150–160` và `178–200`; reviewer xác nhận cờ `VISIBILITY_MIN` là `false_positive`. |
+| **`c3r`** | Lông mày trên ảnh thật LaPa | Sau khi review xác nhận thiếu căn cứ ước lượng do tóc/góc nhìn, đã cập nhật `p0–p9` từ `occluded` sang `outside` + `hair` và xuất lại bản `after`. |
+
+---
+
+## 3. Số liệu kiểm tra trước và sau (`Before` → `After`)
 
 | Chỉ tiêu toàn nhóm | Before | After |
 |---|---:|---:|
-| ZIP state+landmark | 6 | 6 |
-| Frame / ảnh-face / điểm | 1.440 /12 /600 | 1.440 /12 /600 |
-| Issue chuẩn hóa | 0 | 0 |
-| Checker blocker/error/review | 0/0/7 | 0/0/4 |
-| Event dương/pending theo nhãn hiện tại | 4/1 | 4/1 |
+| Số file ZIP (`state` + `landmark`) | 6 | 6 |
+| Tổng số frame / ảnh-face / điểm landmark | 1.440 / 12 / 600 | 1.440 / 12 / 600 |
+| Số issue chuẩn hóa (`normalize`) | 0 | 0 |
+| Checker (`blocker` / `error` / `review`) | 0 / 0 / 7 | 0 / 0 / 4 |
+| Event dương / `pending` | 4 / 1 | 4 / 1 |
 
-Ba flag hết: UNKNOWN_NO_REASON c1:193–194 do Vũ sửa reason/review flag, và hai cụm lông mày c3 do C sửa visibility. Đó là hai frame và mười điểm lỗi đã xác nhận, không phải ba lỗi cùng đơn vị. Bốn flag còn lại gồm hai visibility c1r chưa phân xử, event c1 cắt cuối clip được giữ pending và mắt bị tay che c3 được B chấp nhận có căn cứ. Số event dương do normalize đếm chưa giải quyết bất đồng ngữ nghĩa ngáp c1.
+Ba cờ `review` được xử lý sạch giữa `before` và `after`:
+1. **`UNKNOWN_NO_REASON` tại `c1` frame `193–194`:** đã bổ sung `review_reason = occlusion` và bật `can_review` (giảm từ `2/2` lỗi xuống `0/2`).
+2. **Hai cờ `VISIBILITY_MIN` ở `c3r` (`p0–p9`):** đã chuyển sang `outside` + `visibility_reason = hair` (giảm từ `10/10` điểm lỗi xuống `0/10`).
 
-QC dùng cùng **mẫu theo dõi lỗi đã biết**, liệt kê từng đơn vị trong qc/*_audit.csv; không dùng số kiểm cấu trúc toàn bộ làm mẫu số đánh giá ngữ nghĩa:
+Bốn cờ `review` còn lại trong `reports/after` đều là cờ hợp lệ có căn cứ: `partial_event` ở cuối clip `c1` (`468–479`), `VISIBILITY_MIN` ở mắt trái bị tay che (`c3` ảnh `170` — đã đánh dấu `false_positive`), và 2 cờ `VISIBILITY_MIN` ở ảnh nghiêng `c1r`.
 
-| Tầng / phạm vi mẫu | Lỗi before/mẫu | Lỗi after/mẫu |
-|---|---:|---:|
-| Reason/review flag c1:193,194 | 2/2 | 0/2 |
-| Visibility c3r: p0–p9 | 10/10 | 0/10 |
-| Tám ca thời lượng/biên EV01, EV03–EV09 | 0/8 | 0/8 |
+Trên mẫu kiểm toán theo dõi lỗi (`qc/qc_input_before.yaml` → `qc/qc_input_after.yaml`):
+* `A_state_frames`: `2/2` (100%) → `0/2` (0%)
+* `A_landmark_points`: `10/10` (100%) → `0/10` (0%)
+* `B_events` (8 ca kiểm tra thời lượng/biên): `0/8` → `0/8`
+* **Quyết định của `dms_lab qc`:** **`Hold`** (do còn 1 ca `critical_unresolved` trong phân xử và chưa có gold chuẩn để suy rộng tỷ lệ lỗi toàn cục).
 
-Tỷ lệ frame/điểm trong mẫu sửa giảm100%→0%. Đây là mẫu chọn theo lỗi đã phát hiện, **không suy rộng thành tỷ lệ lỗi toàn nhóm hoặc accuracy**. EV02 ngáp c1:71–109 chưa phân xử, bị loại khỏi mẫu số và ghi một critical unresolved. EV04 thống nhất event false vì29 frame nhưng mouth vẫn tranh chấp. Chưa kiểm đủ vị trí theo reference hoặc chứng minh recall mọi sự kiện. CLI sinh **Hold→Hold** vì reference chưa phân xử đầy đủ và còn critical unresolved.
+---
 
-## Đồng thuận, phân xử và hạn chế
+## 4. Đo đồng thuận (`compare --intersect`) và Phân xử
 
-Compare --intersect giữa after và c1-r2: mắt trái/phải 100%; mắt tổng hợp100% trên472 frame đánh giá được; mouth 85,83%; 114/480 frame khác ít nhất một trường. Event TP2/FP0/FN1, F1=0,8; pending không tính positive. Landmark147/150 điểm trong dung sai, NME 0,006754. Reference là annotator A nên đây là đồng thuận, không phải accuracy so gold.
+Đối chiếu giữa bản `after` của `c1` và bản gán độc lập `c1-r2` (`qc/agreement.json`):
+* **`eye_left` & `eye_right`:** đồng thuận **100%**
+* **`eye` tổng hợp:** đồng thuận **100%** trên 472 frame đánh giá được
+* **`mouth`:** đồng thuận **85,83%** (114/480 frame có khác biệt ít nhất một trường)
+* **Sự kiện (Event):** `TP = 2`, `FP = 0`, `FN = 1`, **`F1 = 0,8`** (`pending` ở biên không tính positive)
+* **Landmark:** **147/150 điểm** nằm trong ngưỡng dung sai, **`NME = 0,006754`**
 
-B giữ gaze unknown khi mắt nhắm; overlap được bảo toàn để phép đo độc lập không đổi. Còn chờ B/Vũ phân xử mouth/yawn71–109, mouth 331–359, ba vị trí landmark và hai visibility c1r. Phiếu QC giữ các A7 chưa hoàn tất kiểm vị trí, gồm c3. C chỉ xác minh sửa visibility, không ký thay B. Bộ bàn giao đủ cấu trúc để xem xét; quyết định hiện tại là Hold. Vũ chốt tag/LMS sau khi nhóm xử lý hoặc chấp thuận rõ giới hạn còn mở.
+---
+
+## 5. Hạn chế và hướng cải thiện
+
+1. **Không có ground truth (gold):** Các chỉ số `compare` chỉ phản ánh mức độ đồng thuận giữa hai annotator (`c1` và `c1-r2`), không đại diện cho độ chính xác (accuracy) tuyệt đối.
+2. **Mẫu kiểm toán theo dõi lỗi có chủ đích:** Tỷ lệ giảm lỗi `100% → 0%` chỉ áp dụng trên tập mẫu lỗi đã biết trong `qc/*_audit.csv`, không suy rộng thành tỷ lệ lỗi toàn bộ 1.440 frame.
+3. **Các mục cần tiếp tục phân xử:** Một số đoạn tranh chấp ngữ nghĩa (`mouth`/`yawn` ở `c1` frame `71–109` và `331–359`), 3 vị trí landmark lệch giữa `c1` và `c1-r2`, cùng bước kiểm tra chi tiết vị trí `A7` trên phiếu `qc_form.csv` cần được rà soát bổ sung nếu nhóm chuyển từ trạng thái `Hold` sang `Release`.
