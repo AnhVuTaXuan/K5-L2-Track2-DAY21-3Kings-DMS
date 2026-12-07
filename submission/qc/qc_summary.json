@@ -1,0 +1,25 @@
+{
+  "decision": "Hold",
+  "reasons": [
+    "no adjudicated reference / gold for the sample",
+    "critical issue not yet adjudicated",
+    "a layer has no checked sample (cannot compute rate)"
+  ],
+  "rates": {
+    "A_state_frames": {
+      "n": 0,
+      "confirmed_errors": 0,
+      "rate": null
+    },
+    "A_landmark_points": {
+      "n": 0,
+      "confirmed_errors": 0,
+      "rate": null
+    },
+    "B_events": {
+      "n": 0,
+      "confirmed_errors": 0,
+      "rate": null
+    }
+  }
+}

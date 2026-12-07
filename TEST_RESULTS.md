@@ -223,3 +223,15 @@ review_log statuses, one root cause → several flags, link caveat) and ends wit
 at in CVAT, usual fix) for the rules present. Every rule in `RULES` has help text (unit test). Rendered from
 `demo rehearse --mode offline` and checked in headless Chrome; samples in `examples/demo_offline/report_*.html`.
 Tests: 81 passed, 1 skipped; demo rehearse offline PASS.
+
+## Văn — g01 annotation/export check (2026-12-07)
+
+- Local Python 3.11: `python -m pytest -q`: **78 passed, 7 skipped**.
+- `python -m dms_lab demo rehearse --mode offline`: **PASS**, synthetic fixtures only; no live demo rehearsal run.
+- Actual CVAT Online UI import/export: c2 state **480 frames**, c2 landmark **4 images / 200 points**; task-level annotations-only ZIPs normalized with **0 issues**, checker **0 flags**. Raw exports preserved separately; owner/assignee values cleared in sharing copies.
+- Independent c1-r2 state: **480 frames**, normalize **0 issues**, checker **0 blocker / 0 error / 1 review** (partial eyes-closed event at clip end). Full backup downloaded and ZIP CRC verified. No agreement/accuracy claim; other annotator's c1 labels were not consulted.
+- c1-r2 landmark: user explicitly confirmed deletion of the backed-up state task to free one slot. Created the landmark task, imported all 150 points/3 faces/3 images, visually checked all three images in the UI, then exported annotations-only. Verified all 50 point IDs, seven skeletons and one group per face in the actual export. Normalize of complete overlap: 480 state frames/150 points, 0 issues; checker 0 blocker/0 error/1 partial-event review.
+- Fresh c2 after task exports requested/downloaded after self-review; 480 frames/200 points, normalize 0 issues, checker 0 flags. Labels unchanged because no c2 error was confirmed.
+- Full group before: 6 ZIPs, 1,440 state frames/600 points/12 faces, normalize 0 issues; checker 0 blocker/0 error/7 review. Full group after unavailable (c3 missing).
+- Independent overlap frozen before reference comparison: eye agreement 100%, mouth 85.83%, events F1 0.8, landmark 147/150 within annotator tolerance. No gold/accuracy claim; disagreement and review evidence recorded, overlap not edited after comparison. Provisional QC Hold only; final group rates unavailable.
+- Handoff validation: 6 clean ZIPs for Văn (2 before c2, 2 fresh after c2, 2 independent overlap); ZIP CRCs pass and contain annotations.xml only. Seven review records have valid status/decision/evidence, and 54 QC form rows have result/evidence/reviewer/time. Two c3 eyebrow clusters await owner fixes; c1 adjudication/LaPa evidence remains open. No media/raw backup in the handoff bundle, no push/tag/LMS submission performed.
