@@ -1,0 +1,10 @@
+case_id,clip_id,event,start,end,n_frames,review_state,observed_event_values,observed_state_values,evidence_ref,included_in_qc_denominator,confirmed_error,scope
+EV01,g01-c1,eyes_closed,18,33,16,positive,true,closed,B review/adjudication; original video18-33,true,0,event duration/boundary/partial handling; does not resolve mouth semantics or prove no missed events
+EV02,g01-c1,yawn,71,109,39,unresolved,true,yawn,adjudication.csv mouth/yawn_event71-109; requires owner/reviewer decision,false,,event duration/boundary/partial handling; does not resolve mouth semantics or prove no missed events
+EV03,g01-c1,eyes_closed,278,293,16,positive,true,closed,B review/adjudication; original video278-293,true,0,event duration/boundary/partial handling; does not resolve mouth semantics or prove no missed events
+EV04,g01-c1,yawn,331,359,29,negative_event_state_unresolved,false,other_open,"29frames; both annotate eventfalse, mouth state disagreement remains",true,0,event duration/boundary/partial handling; does not resolve mouth semantics or prove no missed events
+EV05,g01-c1,eyes_closed,468,479,12,pending,true,closed,review_log EVENT_DURATION;12frames and partial_end=1,true,0,event duration/boundary/partial handling; does not resolve mouth semantics or prove no missed events
+EV06,g01-c2,phone,267,295,29,negative,false,phone,B QC form;29frames<30,true,0,event duration/boundary/partial handling; does not resolve mouth semantics or prove no missed events
+EV07,g01-c2,eyes_closed,334,337,4,negative,false,closed,B QC form;4frames<16,true,0,event duration/boundary/partial handling; does not resolve mouth semantics or prove no missed events
+EV08,g01-c3,eyes_closed,15,29,15,negative,false,closed,"B QC form;15frames, requires at least16",true,0,event duration/boundary/partial handling; does not resolve mouth semantics or prove no missed events
+EV09,g01-c3,yawn,282,311,30,positive,true,yawn,"B QC form;30frames, end+1=312",true,0,event duration/boundary/partial handling; does not resolve mouth semantics or prove no missed events

@@ -1,0 +1,32 @@
+layers:
+- name: A_state_frames
+  sample_n: 2
+  confirmed_errors: 0
+- name: A_landmark_points
+  sample_n: 10
+  confirmed_errors: 0
+- name: B_events
+  sample_n: 8
+  confirmed_errors: 0
+  critical_unresolved: 1
+permission_ok: true
+reference_ok: false
+guideline_ok: true
+coverage_ok: true
+review_complete: false
+notes:
+- TARGETED FOLLOW-UP SAMPLE, not a random batch accuracy estimate. Identical units
+  checked before/after. Full structural coverage:1440 state frames,600 points,12 faces;
+  these are NOT semantic error-rate denominators.
+- 'A_state_frames: exactly c1 frames193,194; one erroneous frame counted once although
+  two fields changed. B confirmed reason/review-flag issue; state_fix_audit.csv.'
+- 'A_landmark_points: exactly c3r p0-p9; B confirmed unsupported occluded estimates.
+  Count10 point errors, not2 cluster flags; landmark_fix_audit.csv.'
+- B_events:8 finalized duration/boundary cases EV01,EV03-EV09. EV02 (c1 yawn71-109)
+  excluded from denominator and remains1 critical unresolved. EV04 mouth state remains
+  unresolved though eventfalse at29frames is agreed. event_audit.csv.
+- After0 errors means no remaining confirmed errors in these targeted units only.
+  No complete positional audit, gold accuracy, all-events recall, or human release
+  sign-off claimed.
+- 'Hold: c1 mouth/yawn and landmark adjudication, c1r visibility, c3 positional/reference
+  audit still pending. See adjudication.csv and qc_form.csv.'

@@ -1,0 +1,21 @@
+phase,clip_id,image_name,point_id,observed,expected,confirmed_error,evidence_ref
+before,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,5,occluded/hair,outside/hair,1,review_log.csv C3 eyebrow decisions by B; c3_after_receipt.json for applied export
+before,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,6,occluded/hair,outside/hair,1,review_log.csv C3 eyebrow decisions by B; c3_after_receipt.json for applied export
+before,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,7,occluded/hair,outside/hair,1,review_log.csv C3 eyebrow decisions by B; c3_after_receipt.json for applied export
+before,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,8,occluded/hair,outside/hair,1,review_log.csv C3 eyebrow decisions by B; c3_after_receipt.json for applied export
+before,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,9,occluded/hair,outside/hair,1,review_log.csv C3 eyebrow decisions by B; c3_after_receipt.json for applied export
+before,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,0,occluded/hair,outside/hair,1,review_log.csv C3 eyebrow decisions by B; c3_after_receipt.json for applied export
+before,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,1,occluded/hair,outside/hair,1,review_log.csv C3 eyebrow decisions by B; c3_after_receipt.json for applied export
+before,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,2,occluded/hair,outside/hair,1,review_log.csv C3 eyebrow decisions by B; c3_after_receipt.json for applied export
+before,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,3,occluded/hair,outside/hair,1,review_log.csv C3 eyebrow decisions by B; c3_after_receipt.json for applied export
+before,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,4,occluded/hair,outside/hair,1,review_log.csv C3 eyebrow decisions by B; c3_after_receipt.json for applied export
+after,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,0,outside/hair,outside/hair,0,review_log.csv C3 eyebrow decisions by B; c3_after_receipt.json for applied export
+after,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,1,outside/hair,outside/hair,0,review_log.csv C3 eyebrow decisions by B; c3_after_receipt.json for applied export
+after,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,2,outside/hair,outside/hair,0,review_log.csv C3 eyebrow decisions by B; c3_after_receipt.json for applied export
+after,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,3,outside/hair,outside/hair,0,review_log.csv C3 eyebrow decisions by B; c3_after_receipt.json for applied export
+after,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,4,outside/hair,outside/hair,0,review_log.csv C3 eyebrow decisions by B; c3_after_receipt.json for applied export
+after,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,5,outside/hair,outside/hair,0,review_log.csv C3 eyebrow decisions by B; c3_after_receipt.json for applied export
+after,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,6,outside/hair,outside/hair,0,review_log.csv C3 eyebrow decisions by B; c3_after_receipt.json for applied export
+after,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,7,outside/hair,outside/hair,0,review_log.csv C3 eyebrow decisions by B; c3_after_receipt.json for applied export
+after,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,8,outside/hair,outside/hair,0,review_log.csv C3 eyebrow decisions by B; c3_after_receipt.json for applied export
+after,g01-c3r,g01-c3r_lapa_3499930831_0.jpg,9,outside/hair,outside/hair,0,review_log.csv C3 eyebrow decisions by B; c3_after_receipt.json for applied export

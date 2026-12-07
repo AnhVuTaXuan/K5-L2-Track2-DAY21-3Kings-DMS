@@ -1,6 +1,6 @@
 {
-  "reference": "work/reference_c1_after (Vu c1 after only)",
-  "prediction": "work/overlap_complete (frozen independent c1-r2)",
+  "reference": "work/after",
+  "prediction": "work/overlap",
   "intersect": true,
   "note": "If the reference is another annotator (not adjudicated gold) this is AGREEMENT, not accuracy.",
   "states": {

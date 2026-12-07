@@ -1,0 +1,5 @@
+phase,clip_id,source_frame,field,observed,expected,confirmed_error,evidence_ref
+before,g01-c1,193,review_reason/can_review,none/false,occlusion/true,1,review_log.csv UNKNOWN_NO_REASON-0c3a8fa7e1; B reviewed c1 frame192-196
+before,g01-c1,194,review_reason/can_review,none/false,occlusion/true,1,review_log.csv UNKNOWN_NO_REASON-0c3a8fa7e1; B reviewed c1 frame192-196
+after,g01-c1,193,review_reason/can_review,occlusion/true,occlusion/true,0,review_log.csv UNKNOWN_NO_REASON-0c3a8fa7e1; B reviewed c1 frame192-196
+after,g01-c1,194,review_reason/can_review,occlusion/true,occlusion/true,0,review_log.csv UNKNOWN_NO_REASON-0c3a8fa7e1; B reviewed c1 frame192-196

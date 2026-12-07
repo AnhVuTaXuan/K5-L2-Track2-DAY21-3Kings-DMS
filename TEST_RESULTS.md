@@ -235,3 +235,14 @@ Tests: 81 passed, 1 skipped; demo rehearse offline PASS.
 - Full group before: 6 ZIPs, 1,440 state frames/600 points/12 faces, normalize 0 issues; checker 0 blocker/0 error/7 review. Full group after unavailable (c3 missing).
 - Independent overlap frozen before reference comparison: eye agreement 100%, mouth 85.83%, events F1 0.8, landmark 147/150 within annotator tolerance. No gold/accuracy claim; disagreement and review evidence recorded, overlap not edited after comparison. Provisional QC Hold only; final group rates unavailable.
 - Handoff validation: 6 clean ZIPs for Văn (2 before c2, 2 fresh after c2, 2 independent overlap); ZIP CRCs pass and contain annotations.xml only. Seven review records have valid status/decision/evidence, and 54 QC form rows have result/evidence/reviewer/time. Two c3 eyebrow clusters await owner fixes; c1 adjudication/LaPa evidence remains open. No media/raw backup in the handoff bundle, no push/tag/LMS submission performed.
+
+## Minh — full group finalization (2026-12-07)
+
+- `python -m pytest -q`: **84 passed, 1 skipped** (14.48 s).
+- `python -m dms_lab demo rehearse --mode offline`: **PASS**. Fixture pipeline only; its Release result does not apply to group g01. No live demo rehearsal run.
+- Actual CVAT c3 correction: ten LaPa eyebrow points p0-p9 changed from occluded to outside + hair according to B's confirmed review. Server import Finished; fresh annotations-only state/landmark exports downloaded. Export comparison verifies exactly these ten visibility changes, no coordinate/other-label changes; state annotations unchanged.
+- Complete before/after: each **1,440 state frames, 600 landmark points, 12 faces**, normalize **0 issues**; checker **0 blocker / 0 error**, review **7 -> 4**. Three issue IDs resolved; counts are not semantic accuracy.
+- All **14 submission ZIPs** pass CRC, contain annotations.xml only, have matching task names, and empty owner/assignee values. Landmark images each retain 50 point IDs and seven skeletons. Both overlap ZIPs match B's frozen SHA256 exactly.
+- Reproduced normalize/check/compare/QC from `submission/exports` and portable `submission/manifest`: saved normalized CSVs, agreement metrics and QC decisions match. Manifest preserves package clip/source mapping; c3 image task_frame0-3 verified against actual export, local task IDs omitted.
+- QC uses a targeted paired follow-up sample: **2 frame units, 10 point units, 8 finalized event-duration/boundary cases**; evidence recorded per unit in audit CSVs. One unresolved yawn case excluded from event denominator and retained as critical. **Hold before and after**; no batch accuracy, exhaustive semantic audit or human release sign-off claimed.
+- B's original review identity/decisions retained. C's follow-up correction fields and updated C3r A6 record identify Codex-assisted export verification; original A6 review retained in previous_* columns. Position audits and c1 adjudication remain open.

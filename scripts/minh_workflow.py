@@ -6,6 +6,7 @@ Run from the repository root using .venv/Scripts/python.exe.
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import os
@@ -109,16 +110,34 @@ def package() -> None:
     missing = [f for f in files if not (ROOT / f).is_file()]
     if missing:
         raise ValueError('Cannot package: missing ' + ', '.join(missing))
+    frozen_path = ROOT / 'qc/overlap_frozen_sha256.json'
+    if frozen_path.exists():
+        for name, expected_hash in json.loads(frozen_path.read_text(encoding='utf-8')).items():
+            if name not in expected('overlap') or digest((ROOT / 'exports/overlap' / name).read_bytes()) != expected_hash:
+                raise ValueError(f'Frozen overlap changed: {name}')
     target = ROOT / 'submission'
     (target / 'manifest').mkdir(parents=True, exist_ok=True)
-    for name in ['clips.csv', 'frame_map.csv']:
-        shutil.copy2(ROOT / 'data/manifests' / name, target / 'manifest' / name)
+    shutil.copy2(ROOT / 'data/manifests/clips.csv', target / 'manifest/clips.csv')
+    # Server IDs are machine-local. Keep the package's name/frame mapping portable.
+    with (ROOT / 'data/manifests/frame_map.csv').open(encoding='utf-8-sig', newline='') as source:
+        reader = csv.DictReader(source)
+        fields = reader.fieldnames
+        mapping = list(reader)
+    for row in mapping:
+        row['task_id'] = ''
+    with (target / 'manifest/frame_map.csv').open('w', encoding='utf-8', newline='') as destination:
+        writer = csv.DictWriter(destination, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(mapping)
     for stage in ['before', 'after', 'overlap']:
         shutil.copytree(ROOT / 'exports' / stage, target / 'exports' / stage, dirs_exist_ok=True)
     shutil.copytree(ROOT / 'work/after', target / 'normalized', dirs_exist_ok=True)
     for stage in ['before', 'after']:
         shutil.copytree(ROOT / 'reports' / stage, target / 'qc' / stage, dirs_exist_ok=True)
-    for name in ['review_log.csv', 'agreement.json', 'qc_form.csv', 'qc_summary.json', 'qc_input_before.yaml', 'qc_input_after.yaml']:
+    for name in ['review_log.csv', 'agreement.json', 'qc_form.csv', 'qc_summary.json',
+                 'qc_input_before.yaml', 'qc_input_after.yaml', 'adjudication.csv',
+                 'overlap_frozen_sha256.json', 'state_fix_audit.csv', 'landmark_fix_audit.csv',
+                 'event_audit.csv', 'minh_finalization.json']:
         source = ROOT / 'qc' / name
         if source.exists():
             shutil.copy2(source, target / 'qc' / name)

@@ -1,87 +1,43 @@
-# Lab21 — bàn giao phần Minh, nhóm 21 / gói g01
+# Bàn giao Minh — Day21 / 3Kings / g01
 
-Ngày thực hiện: 07/12/2026, UTC+7. Đây là bàn giao phần C và chuẩn bị quy trình Data Engineer. Chưa đủ bài nhóm để nộp.
+Cập nhật07/12/2026 sau khi nhận phần Văn e33b9cc đã gộp main. **C3 after và tổng hợp/đóng gói của Minh đã xong; QC: Hold.**
 
-## Bản bàn giao trên GitHub
+## Đã hoàn tất
 
-Hai ZIP sạch before c3 nằm tại `submission/exports/before/`, báo cáo c3 tại `submission/qc/minh_before/` và danh sách cờ chờ duyệt tại `submission/qc/minh_review_candidates.csv`. Prompt riêng cho Vũ/Văn ở `HANDOFF_PROMPTS.md`.
+- Setup Python 3.11.7, toolkit 1.1.0, CVAT local 2.81.0. Prepare ba clip 480 frame, CFR 30; preflight offline 0 FAIL. CVAT dùng Chrome đã đăng nhập; chưa tuyên bố CLI auth/preflight on đạt.
+- Đủ 6 ZIP before+6 after+2 overlap. Raw giữ trên máy; bản chia sẻ đã xóa owner/assignee, không có media.
+- Theo review Văn, sửa LaPa c3 p0–p9 từ occluded sang outside+hair. Import CVAT Finished, export after mới xác nhận200 điểm/bốn ảnh, chỉ10 visibility đổi, tọa độ/nhãn khác giữ nguyên. State c3 after 480 frame không đổi nhãn. Lượt hiệu chỉnh/tổng hợp có Codex hỗ trợ.
+- Normalize/check mỗi lượt1.440 frame/600 điểm/12 face, 0 issue; 0 blocker/0 error, review 7→4. Hai cờ lông mày c3 và cờ reason c1 hết. Mắt tay che c3 giữ cờ với false_positive do B có bằng chứng.
+- Compare --intersect; overlap khớp nguyên byte SHA256 Văn chốt. EventF1=0,8, mouth 85,83%,147/150 điểm trong dung sai; đây là đồng thuận.
+- QC mẫu trước/sau cùng2 frame reason c1,10 điểm visibility c3r,8 ca thời lượng/biên. Mẫu chọn theo lỗi đã biết, không đại diện lỗi cả nhóm. Ngáp c1 EV02 chưa phân xử, loại khỏi mẫu số và giữ critical unresolved. CLI: Hold→Hold.
+- submission/ đủ manifest,14 ZIP, normalized after, báo cáo before/after, review_log, agreement, qc_form, qc_summary, README/report. Giữ review B gốc, bổ sung bằng chứng sửa của C, không ký thay B.
 
-Cập nhật nhận c1: Vũ đã bổ sung đúng state before qua nhánh vu, commit e70f4d3; đã đối chiếu với after và nhận đủ bốn ZIP vào bài nháp. Before có review_reason=none/can_review=false tại193–194; after đổi thành occlusion/true. Checker giảm4→3 cờ review, cờ UNKNOWN_NO_REASON193–194 đã hết; không có blocker/error. Các bản tải Downloads cũ vẫn trùng nhau và được giữ làm lịch sử nhận file, không dùng làm bằng chứng before. Xem `submission/qc/vu_after/RECEIPT.md` và `submission/qc/vu_comparison/`.
+## Chạy lại
 
-Các đường dẫn `localhost` dưới đây chỉ mở được trên máy Minh. Máy thành viên khác phải setup CVAT/data riêng. Nếu cần dựng lại thư mục làm việc từ bản clone mới, sau setup có thể nhận hai ZIP c3 bằng `python scripts/minh_workflow.py ingest --stage before --source submission/exports/before` trong venv; không nhận raw chứa thông tin cá nhân.
-
-## Đã thực hiện
-
-- Clone fork `AnhVuTaXuan/K5-L2-Track2-DAY21-3Kings-DMS`; cài `.venv` Python 3.11.7 và thư viện.
-- Dùng CVAT local 2.81.0 đang chạy tại `http://localhost:8090`, phiên Chrome đã đăng nhập sẵn. Không cần tạo tài khoản mới.
-- `prepare`: ba clip 480 frame, CFR 30/1, hash khớp manifest; preflight `--cvat off`: 24 PASS, 0 FAIL, 0 WARN.
-- Tạo project state/landmark theo schema v1.1, task c3 thật; nhập nhãn rồi xuất lại ZIP từ CVAT, không dùng XML tự tạo thay cho export server.
-- State: <http://localhost:8090/tasks/37/jobs/36>. Landmark: <http://localhost:8090/tasks/38/jobs/37>.
-- `exports/before/`: hai ZIP annotations-only c3, metadata owner/assignee đã làm sạch; raw gốc được giữ riêng trong `exports/raw_cvat_minh_before/`.
-- `work/minh_before/`: 480 state frame, 1 event ngáp, 16 khoảng unknown, 200 điểm, 4 face.
-- `reports/minh_before/`: 0 blocker, 0 error, 3 review (`VISIBILITY_MIN`). Không phải kết quả accuracy.
-- `qc/minh_review_candidates.csv`: ba cờ và bằng chứng đề nghị Văn review; chưa có chữ ký/quyết định thay Văn.
-- `qc/qc_form.csv`: 54 dòng mẫu theo manifest, chưa điền thay reviewer.
-
-Nhãn được Codex hỗ trợ từ quan sát pixel của chính gói đề và các frame biên. Không tra gold/nhãn gốc LaPa, không gọi dịch vụ nhận diện bên ngoài. Thành viên C cần đọc, hiểu và kiểm lại trước khi nhóm chốt.
-
-## Trạng thái xác thực
-
-Gán nhãn video c3 và bốn ảnh landmark trực tiếp trên CVAT; xuất nhãn, làm sạch metadata, chạy normalize/check; tổng hợp dữ liệu QC và soạn báo cáo.
-
-## Các ca cần Văn xem
-
-1. `g01-c3_f00170.png`, source frame 170, task frame 1: mắt trái theo ảnh bị tay che, 8 điểm `occluded`, lý do `hand`; đề nghị xác nhận căn cứ ước lượng.
-2. Ảnh LaPa, task frame 3: `longmaytrai` 0–4 ước lượng `occluded`, lý do `hair`; cần xác nhận vị trí/visibility.
-3. Cùng ảnh LaPa: `longmayphai` 5–9 ước lượng `occluded`, lý do `hair`; cần xác nhận vị trí/visibility.
-
-Không chuyển các điểm thành visible chỉ để hết cờ. Sau review, Minh sửa lỗi thật trên CVAT, Save, export bản mới vào `exports/after/`.
-
-## Nhận ZIP và chạy quy trình nhóm
-
-Mở PowerShell ở gốc repo. Các lệnh dùng trực tiếp Python trong venv, không cần activate.
+Lệnh đầy đủ dùng bản nộp/manifest chuyển máy ở submission/README.md. Với thư mục làm việc hiện tại:
 
 ```powershell
-$env:PYTHONUTF8 = '1'
-$env:OPENBLAS_NUM_THREADS = '1'
-$env:OMP_NUM_THREADS = '1'
+$env: PYTHONUTF8='1'
+$env: PYTHONIOENCODING='utf-8'
+$env: OPENBLAS_NUM_THREADS='1'
+$env: OMP_NUM_THREADS='1'
 .\.venv\Scripts\python.exe scripts/minh_workflow.py status
-```
-
-Nhận hai ZIP before của Vũ và hai ZIP before của Văn qua kênh riêng. Ví dụ thay đường dẫn bên dưới bằng thư mục thực:
-
-```powershell
-.\.venv\Scripts\python.exe scripts/minh_workflow.py ingest --stage before --source 'C:\duong-dan\Vu-before' --source 'C:\duong-dan\Van-before'
 .\.venv\Scripts\python.exe scripts/minh_workflow.py before
-```
-
-Script kiểm tên task/ZIP, chỉ nhận `annotations.xml`, giữ raw riêng và làm sạch owner/assignee trước khi đưa vào thư mục dùng cho bài. Nếu đã có ZIP khác phiên bản cùng tên, script dừng để tránh ghi đè lịch sử.
-
-Đủ 6 ZIP mới sinh `work/before/` và `reports/before/`. Reviewer Văn lập `qc/review_log.csv` từ `reports/before/issues.csv`, xem từng flag và điền quyết định/bằng chứng. Các chủ clip sửa và xuất lại; không coi các bản before là after khi chưa review.
-
-```powershell
-.\.venv\Scripts\python.exe scripts/minh_workflow.py ingest --stage after --source 'C:\duong-dan\after'
-.\.venv\Scripts\python.exe scripts/minh_workflow.py after
-.\.venv\Scripts\python.exe scripts/minh_workflow.py ingest --stage overlap --source 'C:\duong-dan\overlap'
 .\.venv\Scripts\python.exe scripts/minh_workflow.py agreement
-```
-
-`agreement` yêu cầu đủ 6 ZIP after và 2 ZIP overlap; chạy đúng `compare --intersect`. Không đo đồng thuận khi chỉ có c3.
-
-Sau khi Văn review/phân xử, Minh lập `qc/qc_input_before.yaml` và `qc/qc_input_after.yaml` từ số mẫu và lỗi đã xác nhận theo từng tầng. Dùng mẫu trong `STUDENT_LAB.md`; không chép số minh họa thành kết quả nhóm, không lấy số flag làm số lỗi.
-
-```powershell
 .\.venv\Scripts\python.exe scripts/minh_workflow.py qc
 .\.venv\Scripts\python.exe scripts/minh_workflow.py package
 ```
 
-Hai tài liệu trong `submission/` hiện là bản nháp có dữ liệu c3. Hoàn thiện số liệu nhóm, đóng góp và quyết định QC trước khi giao Vũ kiểm cấu trúc, commit/push/tag và nộp LMS.
+Agreement đã normalize/check after, normalize overlap rồi compare. Package dừng nếu overlap khác hash chốt; không ingest để đóng gói lại overlap frozen. Nhận sửa mới phải cập nhật audit/YAML theo bằng chứng.
 
-## Còn chờ
+## Cần B/Vũ chốt
 
-- 2 ZIP before c2 để chạy kiểm gộp đủ nhóm.
-- Review của Văn, sửa nếu cần và 4 ZIP after c2/c3; bộ c1 đã nhận nhưng chưa có sign-off review.
-- 2 ZIP overlap c1-r2 độc lập của Văn.
-- Số mẫu/lỗi đã xác nhận, phiếu QC và quyết định cuối.
+1. C1 mouth/yawn71–109(critical), mouth 331–359, ba điểm landmark khác nhau: xem submission/qc/adjudication.csv.
+2. C1r longmayphai/matphai thiếu căn cứ ước lượng: Vũ cung cấp bằng chứng hoặc sửa visibility, export after mới.
+3. Reviewer hoàn tất A7 còn fail, gồm c3/c3r. C3r A6 visibility đã được C xác minh pass; chưa thay cho kiểm tọa độ đầy đủ.
+4. Nếu sửa nhãn, giữ before/overlap, lấy after mới, chạy lại QC/báo cáo. Không sửa overlap theo reference để tăng agreement.
+5. Vũ kiểm SUBMISSION.md, thống nhất quyết định nhóm, chốt tag day21-submission và LMS. Chưa coi Hold là Release; lượt này chưa chốt tag/LMS.
 
-Không có `agreement.json` hoặc quyết định Release giả để lấp phần còn thiếu. Không commit media, `.env`, raw export có metadata cá nhân hoặc `tasks.json`.
+## Tin nhắn bàn giao có thể gửi
+
+> Minh đã tích hợp phần Văn trên main, sửa10 điểm lông mày c3 theo review, export lại đủ2 ZIP after. Nhóm đủ 6before+6after+2overlap; normalize0 issue, checker0 blocker/0 error, review 7→4. Báo cáo/QC/normalized đã đóng gói trong submission. QC đang Hold do các ca c1 và kiểm vị trí còn mở. Nhờ Văn cùng Vũ chốt adjudication.csv, hai visibility c1r và A7 còn fail; nếu sửa gửi after mới để chạy lại. Overlap đã frozen, giữ nguyên. Sau đó Vũ kiểm cấu trúc, chốt tag/LMS.

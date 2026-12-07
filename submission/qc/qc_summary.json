@@ -1,25 +1,50 @@
 {
-  "decision": "Hold",
-  "reasons": [
-    "no adjudicated reference / gold for the sample",
-    "critical issue not yet adjudicated",
-    "a layer has no checked sample (cannot compute rate)"
-  ],
-  "rates": {
-    "A_state_frames": {
-      "n": 0,
-      "confirmed_errors": 0,
-      "rate": null
-    },
-    "A_landmark_points": {
-      "n": 0,
-      "confirmed_errors": 0,
-      "rate": null
-    },
-    "B_events": {
-      "n": 0,
-      "confirmed_errors": 0,
-      "rate": null
+  "before": {
+    "decision": "Hold",
+    "reasons": [
+      "no adjudicated reference / gold for the sample",
+      "critical issue not yet adjudicated"
+    ],
+    "rates": {
+      "A_state_frames": {
+        "n": 2,
+        "confirmed_errors": 2,
+        "rate": 1.0
+      },
+      "A_landmark_points": {
+        "n": 10,
+        "confirmed_errors": 10,
+        "rate": 1.0
+      },
+      "B_events": {
+        "n": 8,
+        "confirmed_errors": 0,
+        "rate": 0.0
+      }
+    }
+  },
+  "after": {
+    "decision": "Hold",
+    "reasons": [
+      "no adjudicated reference / gold for the sample",
+      "critical issue not yet adjudicated"
+    ],
+    "rates": {
+      "A_state_frames": {
+        "n": 2,
+        "confirmed_errors": 0,
+        "rate": 0.0
+      },
+      "A_landmark_points": {
+        "n": 10,
+        "confirmed_errors": 0,
+        "rate": 0.0
+      },
+      "B_events": {
+        "n": 8,
+        "confirmed_errors": 0,
+        "rate": 0.0
+      }
     }
   }
 }
