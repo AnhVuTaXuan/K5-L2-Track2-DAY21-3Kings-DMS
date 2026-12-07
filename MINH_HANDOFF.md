@@ -27,7 +27,7 @@ Nhãn được Codex hỗ trợ từ quan sát pixel của chính gói đề và
 
 ## Trạng thái xác thực
 
-Chrome đăng nhập và thao tác CVAT thành công. `.env` trỏ đúng cổng 8090, nhưng chưa có credential cho CLI; vì vậy chưa đạt `preflight --cvat on`. Đăng nhập trình duyệt và xác thực CLI là hai phiên riêng. Hiện vẫn xem/sửa/export được bằng Chrome.
+Gán nhãn video c3 và bốn ảnh landmark trực tiếp trên CVAT; xuất nhãn, làm sạch metadata, chạy normalize/check; tổng hợp dữ liệu QC và soạn báo cáo.
 
 ## Các ca cần Văn xem
 

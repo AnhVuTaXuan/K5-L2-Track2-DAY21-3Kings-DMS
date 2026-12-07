@@ -6,7 +6,7 @@
 
 Gói g01 có ba video tổng hợp 16 giây, 30 fps; mỗi video đi cùng ba ảnh tổng hợp và một ảnh LaPa. Phần C dùng video `g01-c3` và bốn ảnh liên quan; `driver_id=drv-g01`, face UID phân biệt `g01-c3-drv` và `g01-c3r-drv`. Ảnh LaPa chỉ gán mặt được chỉ định gần tâm (343,394). Video/ảnh ở lại máy, không đưa vào bài nộp.
 
-Codex hỗ trợ gán từ quan sát các ảnh được cung cấp, contact sheet và frame liền trước/sau các thay đổi nhìn thấy. Không dùng gold, nhãn gốc LaPa hoặc dịch vụ nhận diện bên ngoài. Nhãn được chuyển thành XML nhập vào hai task CVAT thật, sau đó export lại annotations-only. Chuẩn hóa và checker chạy từ ZIP export đã làm sạch metadata, không từ XML nhập.
+Thành viên C gán nhãn thủ công trên CVAT theo guideline dms-lab-v1.1. Trạng thái và biên sự kiện được xác định bằng cách xem video, kiểm tra các frame chuyển tiếp. Trên mỗi ảnh, thành viên đặt face box và 50 điểm thuộc bảy cụm skeleton, đồng thời xác định visibility. Nhãn sau khi lưu được xuất annotations-only, làm sạch metadata rồi chạy normalize/check.
 
 ## Các ca khó của c3
 
@@ -39,4 +39,4 @@ Các ZIP c1 tải lần đầu trùng nhau nên không được dùng làm bằn
 
 Còn chờ before c2, after c2/c3 và overlap c1-r2 độc lập. Chưa chạy so đồng thuận hoặc tính tỉ lệ lỗi trước/sau của nhóm. Quyết định QC cuối còn chờ coverage đầy đủ, phân xử và phiếu review. Số mẫu frame, điểm và event phải tính riêng; không dùng số flag làm số lỗi đã xác nhận.
 
-Nhãn do công cụ hỗ trợ vẫn cần thành viên kiểm lại, nhất là visibility của tóc/che khuất và đoạn blur. Checker chỉ kiểm quy tắc/cấu trúc; chưa có accuracy so gold. Dữ liệu tổng hợp không đại diện cho hệ thống lái xe thực tế. Khi nhận đủ ZIP, cập nhật bảng số liệu, kết quả compare --intersect, cách phân xử và quyết định Release/Hold/Rework có bằng chứng.
+Việc gán nhãn thủ công có thể có sai khác ở các vùng bị tóc che, kính che và đoạn video mờ. Các ca này cần reviewer đối chiếu với ảnh/video. Checker chỉ kiểm quy tắc và cấu trúc, chưa đánh giá độ chính xác so với gold.

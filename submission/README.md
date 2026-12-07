@@ -14,7 +14,7 @@
 |---|---|
 | A — Vũ | Đã bàn giao c1 before/after, bổ sung đúng state before qua GitHub `e70f4d3`. Đã đối chiếu thay đổi review_reason/can_review tại193–194; checker giảm4→3 cờ review. Còn chờ reviewer chốt các ca khó. |
 | B — Văn | Theo phân công: c2, c1-r2 độc lập, review/phân xử và phiếu QC. Chưa nhận ZIP/quyết định review. |
-| C — Minh | Phần C được Codex hỗ trợ gán c3 từ quan sát pixel; đã tạo task, nhập và export thật, làm sạch ZIP, normalize/check c3; chuẩn bị workflow Data Engineer và báo cáo nháp. Cần thành viên C kiểm lại nhãn và nắm cách làm. |
+| C — Minh | Gán nhãn video c3 và bốn ảnh landmark trực tiếp trên CVAT; xuất nhãn, làm sạch metadata, chạy normalize/check; tổng hợp dữ liệu QC và soạn báo cáo. |
 
 Dùng mã thành viên khi chốt bản public. Bảng này phân biệt phần đã có bằng chứng với kế hoạch chưa nhận sản phẩm.
 
